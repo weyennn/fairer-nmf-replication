@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 J=${1:-4}
+umask 022
+chmod go-w . ; [ ! -d data ] || chmod -R go-w data   # NLTK menolak folder yang bisa ditulisi grup/orang lain
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 if ! .venv/bin/python -m pip --version >/dev/null 2>&1; then   # belum ada, atau setengah jadi
   rm -rf .venv

@@ -25,7 +25,11 @@ for d in ("20n", "hd", "ortho1", "ortho2"):
 z = zipfile.ZipFile(io.BytesIO(ambil("https://archive.ics.uci.edu/static/public/45/heart+disease.zip")))
 for f in ("processed.cleveland.data", "heart-disease.names"):
     simpan(R / "data" / f, z.read(f))
-nltk.download("stopwords", download_dir=str(R / "data" / "nltk_data"), quiet=True)
+NLTK = R / "data" / "nltk_data"
+NLTK.mkdir(parents=True, exist_ok=True)
+nltk.data.path.insert(0, str(NLTK))   # NLTK menolak menulis di luar folder data yang terdaftar
+if not nltk.download("stopwords", download_dir=str(NLTK), quiet=True):
+    raise SystemExit("stopword NLTK gagal diunduh")
 fetch_20newsgroups(data_home=str(R / "data" / "sklearn_data"), shuffle=True, random_state=1,
                    remove=("headers", "footers", "quotes"))
 beda = []
