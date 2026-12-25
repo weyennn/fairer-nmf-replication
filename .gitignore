@@ -1,0 +1,6 @@
+.venv/
+kode_resmi/
+data/
+keluaran/
+hasil_replikasi.tar.gz
+.DS_Store
